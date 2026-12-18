@@ -1,3 +1,19 @@
+> **이 fork(`vanilla` 브랜치)에 대해 / About this fork**
+>
+> [FlyFish-go/H3C-Magic-NSS](https://github.com/FlyFish-go/H3C-Magic-NSS)의 하드웨어 지원(보드 DTS, NSS 가속, 256 MB 메모리 조정, H3C 이미지 형식)은 그대로 두고,
+> 사용자 기본값을 순정 OpenWrt로 되돌렸습니다. 아래 원문 README의 기본값 설명(192.168.10.1, Wi-Fi 자동 켜짐, 중국어, 상하이 시간대 등)은 이 브랜치에는 해당하지 않습니다.
+>
+> - LuCI: 영어 기본, 기본 Bootstrap 테마 (Aurora 테마·중국어 강제 설정 제거)
+> - LAN `192.168.1.1`, 호스트명 `OpenWrt`, Wi-Fi 기본 꺼짐, 국가 코드 미설정
+> - 시간대 UTC, NTP는 OpenWrt 기본 서버
+> - 버전 표시: 순정 `OpenWrt SNAPSHOT` (커스텀 버전 문자열 제거)
+> - 온라인 업데이트(`h3c-update`, `luci-app-h3c-update`) 제거, 패키지 저장소를 FlyFish 저장소로 바꾸던 설정 제거
+> - `wpad-basic-mbedtls`(순정 기본), PassWall 메타 패키지·uclient 헤더 패치 제거
+> - 유지: `luci-app-nss`, 포트 트래픽 패널(`luci-app-h3c-ports`), `kmod-tun`, `zram-swap`
+>
+> Hardware support is kept; first-boot defaults are stock OpenWrt (English LuCI with Bootstrap, LAN 192.168.1.1,
+> Wi-Fi off, UTC, stock version string, no online updater). The default settings described below do not apply to this branch.
+
 # H3C Magic NSS：OpenWrt 主线 + NSS 硬件加速（H3C Magic NX30 / RC3000 / RT3000 / RW3000 / NX54 系列）
 
 本仓库只为 H3C Magic 系列（IPQ5018 / IPQ5000，256 MB 内存；NX54 为 512 MB）构建 OpenWrt。它基于
