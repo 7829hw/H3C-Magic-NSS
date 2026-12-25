@@ -8,8 +8,11 @@
 > - 시간대 UTC, NTP는 OpenWrt 기본 서버
 > - 버전 표시: 순정 `OpenWrt SNAPSHOT` (커스텀 버전 문자열 제거)
 > - 온라인 업데이트(`h3c-update`, `luci-app-h3c-update`) 제거, 패키지 저장소를 FlyFish 저장소로 바꾸던 설정 제거
-> - `wpad-basic-mbedtls`(순정 기본), PassWall 메타 패키지·uclient 헤더 패치 제거
-> - 유지: `luci-app-nss`, 포트 트래픽 패널(`luci-app-h3c-ports`), `kmod-tun`, `zram-swap`
+> - 패키지 저장소: 이 이미지에서 쓸 수 있는 공식 feed만 사용 (커널이 다른 공식 target feed와 존재하지 않는 nss feed는 제외)
+> - `wpad-basic-mbedtls`(순정 기본) 사용
+> - PassWall 메타 패키지, 업데이터용 uclient 헤더 패치 제거
+> - 추가 패키지 제거: `kmod-tun`, `iperf3` 등
+> - 순정 대비 유지: LuCI, NSS 상태 페이지(`luci-app-nss`), 포트 트래픽 패널(`luci-app-h3c-ports`), SQM(기본 꺼짐), NSS 가속 실행에 필요한 패키지, `zram-swap`(256 MB 메모리 부족 방지)
 >
 > Hardware support is kept; first-boot defaults are stock OpenWrt (English LuCI with Bootstrap, LAN 192.168.1.1,
 > Wi-Fi off, UTC, stock version string, no online updater). The default settings described below do not apply to this branch.
